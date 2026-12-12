@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Rentcars | App Preview</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="images/icon/logo1.png" alt="Rent a car logo mark" />
+        <img src="images/icon/logo.png" alt="Rent a car" />
+      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navbar auth-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navbar" id="navbar">
+        <a href="Start your search.html">Start your search</a>
+        <a href="Rental deals.html">Rental deals</a>
+        <a href="How it work.html">How it works</a>
+        <a href="Why choose us.html">Why choose us</a>
+      </nav>
+      <div class="auth-link" id="auth-links">
+        <span class="button"><a href="Rental deals.html">Browse cars</a></span>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="app-promo app-download-page"
+        id="app-preview"
+        aria-labelledby="app-promo-title"
+      >
+        <div class="app-promo-inner">
+          <div class="app-promo-copy">
+            <p class="app-promo-eyebrow">App concept preview</p>
+            <h1 id="app-promo-title">Your next rental, right in your pocket</h1>
+            <p class="app-promo-description">
+              Explore a visual preview of how finding and comparing rental cars
+              could work in the Rentcars app.
+            </p>
+            <div class="icon app-promo-badges">
+              <a
+                class="app-download"
+                href="https://play.google.com/store/search?q=car%20rental&amp;c=apps"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Browse car rental apps on Google Play"
+              >
+                <img src="images/icon/icon.png" alt="Browse Google Play" />
+              </a>
+              <a
+                class="app-download"
+                href="https://apps.apple.com/us/search?term=car%20rental"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Browse car rental apps on the App Store"
+              >
+                <img src="images/icon/iconn.png" alt="Browse the App Store" />
+              </a>
+            </div>
+            <p class="app-availability-note">
+              Preview only: Rentcars is not available in app stores yet. The
+              store buttons open general car-rental app searches.
+            </p>
+          </div>
+          <div class="app-promo-visual">
+            <div class="app-phone">
+              <img
+                class="app-phone-frame"
+                src="images/icon/main.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                class="app-phone-screen"
+                src="images/icon/iPhone 14 Pro Space black.png"
+                alt="Rentcars app showing a car available to rent"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html" aria-label="Rentcars home">
+            <img src="images/icon/logo1.png" alt="" />
+            <img src="images/icon/logo.png" alt="Rentcars" />
+          </a>
+          <p>Explore sample cars, compare details, and plan your next trip.</p>
+        </div>
+        <nav class="footer-column" aria-label="Explore">
+          <h2>Explore</h2>
+          <a href="Rental deals.html">Rental deals</a>
+          <a href="How it work.html">How it works</a>
+        </nav>
+        <nav class="footer-column" aria-label="For renters">
+          <h2>For renters</h2>
+          <a href="Become a renter.html">Start your search</a>
+          <a href="Rental deals.html">Browse sample cars</a>
+        </nav>
+        <nav class="footer-column" aria-label="About Rentcars">
+          <h2>About Rentcars</h2>
+          <a href="Why choose us.html">Why choose us</a>
+          <a href="Download app.html">App concept</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const header = document.querySelector(".header");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        header.classList.toggle("menu-open", !isOpen);
+      });
+    </script>
+  </body>
+</html>

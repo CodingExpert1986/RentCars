@@ -1,0 +1,1416 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+:root {
+  --content-width: 1600px;
+  --page-gutter: clamp(24px, 4vw, 64px);
+}
+
+body {
+  background: #ffffff;
+  color: #484848;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.header {
+  max-width: var(--content-width);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 16px var(--page-gutter);
+  margin: 30px auto;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.logo img:first-child {
+  width: 36px;
+  height: auto;
+}
+
+.logo img:last-child {
+  width: 120px;
+  height: auto;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: 40px;
+  flex: 1;
+}
+
+.navbar a {
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: #484848;
+  transition: color 160ms ease;
+}
+
+.navbar a:hover {
+  color: #1572d3;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.auth-link {
+  display: flex;
+  gap: 22px;
+  font-size: 16px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.auth-link > a {
+  color: #484848;
+  text-decoration: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid #1572d3;
+  border-radius: 8px;
+  background: #1572d3;
+  font-weight: 400;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.button:hover {
+  border-color: #105eae;
+  background: #105eae;
+}
+
+.button a {
+  background: transparent;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .header {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .navbar {
+    gap: 14px;
+    margin-left: 24px;
+  }
+
+  .navbar a,
+  .auth-link {
+    font-size: 16px;
+  }
+
+  .auth-link {
+    gap: 12px;
+  }
+
+  .button {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px;
+    padding-left: 0;
+    margin: 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #484848;
+  }
+
+  .navbar,
+  .auth-link {
+    display: none;
+    grid-column: 1 / -1;
+  }
+
+  .header.menu-open .navbar,
+  .header.menu-open .auth-link {
+    display: flex;
+  }
+
+  .header.menu-open .navbar {
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .navbar a {
+    font-size: 16px;
+  }
+
+  .auth-link {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 860px) {
+  .header {
+    padding-left: 26px;
+  }
+}
+
+.main-container {
+  max-width: var(--content-width);
+  margin: 40px auto;
+  padding: 24px var(--page-gutter);
+}
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .main-container {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.content-text,
+.background-car {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.background-car::before {
+  position: absolute;
+  z-index: 0;
+  inset: -18% -10% -12% 8%;
+  background: url("images/icon/background.png") 70% center / 75% auto no-repeat;
+  content: "";
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.background-car img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.title {
+  color: #1e1e1e;
+  font-size: clamp(42px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 16px;
+  font-size: 20px;
+}
+
+.span {
+  color: #1572d3;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.icon img {
+  display: block;
+  width: clamp(124px, 12vw, 160px);
+  max-width: 100%;
+  height: auto;
+}
+
+.app-download {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border-radius: 6px;
+}
+
+.app-download:focus-visible {
+  outline: 3px solid #8fc5ff;
+  outline-offset: 3px;
+}
+
+.app-promo {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #e8edf3;
+  background: #ffffff;
+}
+
+.app-promo-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  max-width: var(--content-width);
+  min-height: 440px;
+  margin: 0 auto;
+  padding: 28px var(--page-gutter) 0;
+}
+
+.app-promo-copy {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 32px;
+}
+
+.app-promo-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #edf4ff;
+  color: #1572d3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.app-promo-copy h1,
+.app-promo-copy h2 {
+  max-width: 580px;
+  color: #1e1e1e;
+  font-size: clamp(38px, 4vw, 56px);
+  line-height: 1.12;
+}
+
+.app-promo-copy h1 span,
+.app-promo-copy h2 span {
+  color: #1572d3;
+}
+
+.app-promo-description {
+  margin-top: 16px;
+  color: #687385;
+  font-size: 18px;
+}
+
+.app-availability-note {
+  max-width: 500px;
+  margin-top: 14px;
+  color: #687385;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.app-promo-badges {
+  margin-top: 24px;
+}
+
+.app-promo-visual {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  min-height: 440px;
+}
+
+.app-promo-visual::before {
+  position: absolute;
+  top: 24px;
+  left: 10%;
+  width: 80%;
+  height: 85%;
+  background: url("images/icon/Vector.png") center / contain no-repeat;
+  content: "";
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.app-phone {
+  position: relative;
+  align-self: flex-end;
+  display: block;
+  width: min(440px, 100%);
+  aspect-ratio: 521 / 428;
+  margin: 0 auto;
+}
+
+.app-phone-frame,
+.app-phone-screen {
+  position: absolute;
+  display: block;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.app-phone-frame {
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+}
+
+.app-phone-screen {
+  z-index: 1;
+  top: 3%;
+  left: 5%;
+  width: 90%;
+  height: 93%;
+  object-fit: contain;
+}
+
+.site-footer {
+  background: linear-gradient(115deg, #10213b, #07111f 72%);
+  color: #ffffff;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(130px, 1fr));
+  gap: clamp(28px, 5vw, 72px);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 52px var(--page-gutter) 44px;
+}
+
+.footer-brand {
+  max-width: 280px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.footer-logo img:first-child {
+  width: 32px;
+  height: auto;
+}
+
+.footer-logo img:last-child {
+  width: 118px;
+  height: auto;
+}
+
+.footer-brand p {
+  margin-top: 16px;
+  color: #b7c3d2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-column h2 {
+  margin-bottom: 4px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-column a {
+  color: #b7c3d2;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.footer-column a:hover {
+  color: #ffffff;
+}
+
+.footer-column a:focus-visible,
+.footer-logo:focus-visible {
+  outline: 2px solid #8fc5ff;
+  outline-offset: 4px;
+}
+
+.pickup-section {
+  max-width: var(--content-width);
+  margin: 24px auto 0;
+  padding: 32px var(--page-gutter) 64px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.pickup-section h2 {
+  color: #484848;
+  font-size: 24px;
+}
+
+.booking-section {
+  max-width: var(--content-width);
+  margin: 0 auto 56px;
+  padding: 0 var(--page-gutter);
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.3fr) repeat(2, minmax(170px, 1fr)) auto;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid #dbe1e8;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgb(22 46 72 / 10%);
+}
+
+.booking-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 18px;
+  background: transparent;
+}
+
+.location-field,
+.pickup-field {
+  border-right: 1px solid #e5e9ef;
+}
+
+.field-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  color: #1572d3;
+  background: transparent;
+}
+
+.field-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  background: transparent;
+}
+
+.field-details label {
+  color: #687385;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field-details input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1e1e1e;
+  font: inherit;
+  font-size: 15px;
+}
+
+.field-details input:focus-visible {
+  outline: 2px solid #1572d3;
+  outline-offset: 3px;
+}
+
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #1572d3;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.search-button:hover {
+  background: #105eae;
+}
+
+.search-button:focus-visible {
+  outline: 3px solid #8fc5ff;
+  outline-offset: 2px;
+}
+
+.search-button svg {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+}
+
+@media (min-width: 761px) {
+  .content-text {
+    flex: 0.9;
+  }
+
+  .background-car {
+    flex: 1.2;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 860px) {
+  .booking-section {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .main-container {
+    padding-left: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .main-container {
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  .app-promo-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 44px 20px 0;
+  }
+
+  .app-promo-copy {
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  .app-promo-copy h1,
+  .app-promo-copy h2 {
+    margin: 0 auto;
+    font-size: 38px;
+  }
+
+  .app-promo-description {
+    font-size: 16px;
+  }
+
+  .app-promo-badges {
+    justify-content: center;
+  }
+
+  .app-promo-visual {
+    min-height: 320px;
+    margin-top: 16px;
+  }
+
+  .app-promo-visual::before {
+    top: 8px;
+    height: 100%;
+  }
+
+  .app-phone {
+    width: min(360px, 92%);
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+    padding: 40px 24px 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 340px;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .background-car {
+    min-height: 260px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .navbar a,
+  .auth-link {
+    font-size: 16px;
+  }
+
+  .button {
+    padding: 8px 16px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .pickup-section {
+    margin: 24px 16px 0;
+    padding: 24px 0 48px;
+  }
+
+  .booking-section {
+    margin: 0 16px 40px;
+    padding: 0;
+  }
+
+  .booking-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .booking-field {
+    padding: 12px 10px;
+  }
+
+  .location-field,
+  .pickup-field {
+    border-right: 0;
+    border-bottom: 1px solid #e5e9ef;
+  }
+
+  .search-button {
+    width: 100%;
+    margin-top: 4px;
+  }
+}
+
+.how-it-works {
+  max-width: var(--content-width);
+  margin: 80px auto 100px;
+  padding: 0 var(--page-gutter);
+  text-align: center;
+}
+
+.how-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  border: 1px solid #d5e5f7;
+  border-radius: 6px;
+  background: #edf4ff;
+  color: #1572d3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.how-heading h1 {
+  color: #1e1e1e;
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.15;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 90px);
+  max-width: 1120px;
+  margin: 48px auto 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.step-icon {
+  display: grid;
+  width: 80px;
+  height: 80px;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #edf4ff;
+  box-shadow: 0 12px 30px rgb(21 114 211 / 8%);
+}
+
+.step-icon img {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.step h2 {
+  color: #1e1e1e;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.step p {
+  max-width: 260px;
+  margin-top: 10px;
+  color: #737373;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.brand-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 1120px;
+  margin: 0 auto 80px;
+  padding: 24px var(--page-gutter);
+}
+
+.brand-strip img {
+  display: block;
+  width: 100%;
+  height: 56px;
+  object-fit: contain;
+}
+
+.rental-deals {
+  max-width: 1280px;
+  margin: 20px auto 80px;
+  padding: 0 var(--page-gutter);
+}
+
+.rental-deals-heading {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.rental-deals-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 14px;
+  border: 1px solid #d5e5f7;
+  border-radius: 6px;
+  background: #edf4ff;
+  color: #1572d3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rental-deals-heading h1 {
+  color: #1e1e1e;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+}
+
+.search-summary {
+  margin: -12px 0 24px;
+  color: #484848;
+  font-size: 16px;
+  text-align: center;
+}
+
+.deal-demo-note {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  color: #687385;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.renter-how-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: #1572d3;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.renter-how-link:hover {
+  color: #105eae;
+}
+
+.renter-how-link:focus-visible {
+  outline: 3px solid #8fc5ff;
+  outline-offset: 4px;
+}
+
+.renter-demo-note {
+  margin: 0 auto 56px;
+  padding: 0 var(--page-gutter);
+}
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.deal-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e1e6ed;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(22 46 72 / 8%);
+}
+
+.deal-car {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 12px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.deal-details-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.deal-details-trigger:focus-visible {
+  outline: 3px solid #8fc5ff;
+  outline-offset: 3px;
+}
+
+.deal-card h2 {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+  color: #1e1e1e;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.deal-rating {
+  margin-top: 6px;
+  color: #687385;
+  font-size: 16px;
+}
+
+.deal-rating span {
+  color: #f5a623;
+}
+
+.deal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 6px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.deal-specs li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: #687385;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.deal-specs li span {
+  flex: 0 0 16px;
+  color: #1572d3;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+
+.deal-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e8edf3;
+  color: #687385;
+  font-size: 14px;
+}
+
+.deal-price strong {
+  color: #1e1e1e;
+  font-size: 20px;
+}
+
+.deal-price small {
+  color: #687385;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.rent-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  margin-top: 14px;
+  border: 1px solid #1572d3;
+  border-radius: 7px;
+  background: #1572d3;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.rent-now:hover {
+  border-color: #105eae;
+  background: #105eae;
+}
+
+.rent-now:focus-visible,
+.show-all-vehicles:focus-visible {
+  outline: 3px solid #8fc5ff;
+  outline-offset: 3px;
+}
+
+.show-all-vehicles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 32px auto 0;
+  padding: 10px 18px;
+  border: 1px solid #d5e5f7;
+  border-radius: 8px;
+  color: #484848;
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.show-all-vehicles:hover {
+  border-color: #1572d3;
+  color: #1572d3;
+}
+
+.car-details-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  width: min(760px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 32px;
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  border: 1px solid #dbe1e8;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #484848;
+  box-shadow: 0 20px 60px rgb(22 46 72 / 22%);
+}
+
+.car-details-dialog:not([open]) {
+  display: none;
+}
+
+.car-details-dialog[open] {
+  display: grid;
+}
+
+.car-details-dialog::backdrop {
+  background: rgb(19 34 51 / 55%);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #edf4ff;
+  color: #1e1e1e;
+  font: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.dialog-close:focus-visible {
+  outline: 3px solid #8fc5ff;
+}
+
+.dialog-car {
+  align-self: center;
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.dialog-content {
+  align-self: center;
+  min-width: 0;
+  padding-top: 16px;
+}
+
+.dialog-content h2 {
+  color: #1e1e1e;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.dialog-content .deal-specs {
+  margin: 20px 0;
+}
+
+.dialog-price {
+  margin: 0 0 12px;
+  color: #1e1e1e;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.why-choose {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+  max-width: 1280px;
+  min-height: 480px;
+  margin: 0 auto 80px;
+  padding: 32px var(--page-gutter) 64px;
+}
+
+.why-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 360px;
+  isolation: isolate;
+}
+
+.why-vector {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.why-vector-triangle {
+  top: 0;
+  left: 15%;
+  width: 70%;
+}
+
+.why-vector-accent {
+  top: 14%;
+  left: 2%;
+  width: 68%;
+  opacity: 0.35;
+}
+
+.why-car {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin-left: -6%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.why-content {
+  min-width: 0;
+}
+
+.why-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #edf4ff;
+  color: #1572d3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.why-content h1 {
+  max-width: 560px;
+  color: #1e1e1e;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+}
+
+.benefits {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.benefit {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.benefit-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #1572d3;
+}
+
+.benefit-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.benefit h2 {
+  color: #1e1e1e;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.benefit p {
+  max-width: 440px;
+  margin-top: 4px;
+  color: #737373;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  .rental-deals {
+    margin: 20px auto 48px;
+    padding: 0 16px;
+  }
+
+  .rental-deals-heading {
+    margin-bottom: 24px;
+  }
+
+  .deal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .deal-card {
+    padding: 12px;
+  }
+
+  .search-summary {
+    font-size: 14px;
+  }
+
+  .how-it-works {
+    margin: 48px auto 64px;
+  }
+
+  .how-heading h1 {
+    font-size: 30px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-top: 48px;
+  }
+
+  .step-icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .step-icon img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-strip {
+    gap: 8px;
+    margin-bottom: 48px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .brand-strip img {
+    height: 40px;
+  }
+
+  .why-choose {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: 0;
+    margin-bottom: 48px;
+    padding: 8px 20px 32px;
+  }
+
+  .why-visual {
+    order: 1;
+    min-height: 220px;
+  }
+
+  .why-content {
+    order: 0;
+  }
+
+  .why-content h1 {
+    font-size: 30px;
+  }
+
+  .benefits {
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .why-vector-triangle {
+    top: 2%;
+    left: 18%;
+    width: 64%;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-promo-copy h1,
+  .app-promo-copy h2 {
+    font-size: 34px;
+  }
+
+  .app-promo-visual {
+    min-height: 285px;
+  }
+
+  .app-phone {
+    width: min(320px, 90%);
+  }
+
+  .footer-inner {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .deal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deal-card {
+    padding: 16px;
+  }
+
+  .deal-car {
+    height: 140px;
+  }
+
+  .car-details-dialog,
+  .car-details-dialog[open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 24px 20px;
+  }
+
+  .dialog-car {
+    max-height: 180px;
+  }
+
+  .dialog-content {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Rentcars | Start Your Rental Search</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="images/icon/logo1.png" alt="Rent a car logo mark" />
+        <img src="images/icon/logo.png" alt="Rent a car" />
+      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navbar auth-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navbar" id="navbar">
+        <a href="Start your search.html">Start your search</a>
+        <a href="Rental deals.html">Rental deals</a>
+        <a href="How it work.html">How it works</a>
+        <a href="Why choose us.html">Why choose us</a>
+      </nav>
+      <div class="auth-link" id="auth-links">
+        <span class="button"><a href="Rental deals.html">Browse cars</a></span>
+      </div>
+    </header>
+    <main class="main-container">
+      <div class="content">
+        <div class="content-text">
+          <h1 class="title">
+            Your next trip <br />starts here
+            <span class="span"
+              >with ease
+              <img src="images/icon/Vector 1.png" alt="" />
+            </span>
+          </h1>
+          <p class="subtitle">
+            Choose your location and trip dates to explore our sample rental
+            options.
+          </p>
+          <a class="renter-how-link" href="How it work.html">
+            See how renting works <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="background-car">
+          <img src="images/icon/Background-car.jpeg" alt="car" />
+        </div>
+      </div>
+    </main>
+
+    <section class="booking-section" aria-label="Find a rental car">
+      <form class="booking-form" action="Rental deals.html" method="get">
+        <div class="booking-field location-field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            />
+            <circle
+              cx="12"
+              cy="10"
+              r="2.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+          </svg>
+          <div class="field-details">
+            <label for="location">Location</label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="City or state"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="booking-field pickup-field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              x="3.5"
+              y="5"
+              width="17"
+              height="16"
+              rx="2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="M7.5 3v4M16.5 3v4M3.5 9.5h17"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.8"
+            />
+          </svg>
+          <div class="field-details">
+            <label for="pickup-date">Pick-up date</label>
+            <input type="date" id="pickup-date" name="pickup-date" required />
+          </div>
+        </div>
+
+        <div class="booking-field return-field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              x="3.5"
+              y="5"
+              width="17"
+              height="16"
+              rx="2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="M7.5 3v4M16.5 3v4M3.5 9.5h17"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.8"
+            />
+          </svg>
+          <div class="field-details">
+            <label for="return-date">Return date</label>
+            <input type="date" id="return-date" name="return-date" required />
+          </div>
+        </div>
+
+        <button class="search-button" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle
+              cx="10.8"
+              cy="10.8"
+              r="6.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="m16 16 4.5 4.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+            />
+          </svg>
+          <span>Search</span>
+        </button>
+      </form>
+    </section>
+
+    <p class="deal-demo-note renter-demo-note">
+      This portfolio demo shows sample vehicles only. It does not check live
+      availability or accept bookings.
+    </p>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html" aria-label="Rentcars home">
+            <img src="images/icon/logo1.png" alt="" />
+            <img src="images/icon/logo.png" alt="Rentcars" />
+          </a>
+          <p>Explore sample cars, compare details, and plan your next trip.</p>
+        </div>
+        <nav class="footer-column" aria-label="Explore">
+          <h2>Explore</h2>
+          <a href="Rental deals.html">Rental deals</a>
+          <a href="How it work.html">How it works</a>
+        </nav>
+        <nav class="footer-column" aria-label="For renters">
+          <h2>For renters</h2>
+          <a href="Become a renter.html">Start your search</a>
+          <a href="Rental deals.html">Browse sample cars</a>
+        </nav>
+        <nav class="footer-column" aria-label="About Rentcars">
+          <h2>About Rentcars</h2>
+          <a href="Why choose us.html">Why choose us</a>
+          <a href="Download app.html">App concept</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const header = document.querySelector(".header");
+      const pickupDate = document.querySelector("#pickup-date");
+      const returnDate = document.querySelector("#return-date");
+
+      const today = new Date();
+      const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000,
+      )
+        .toISOString()
+        .slice(0, 10);
+      pickupDate.min = localToday;
+      returnDate.min = localToday;
+
+      pickupDate.addEventListener("change", () => {
+        returnDate.min = pickupDate.value || localToday;
+        if (returnDate.value && returnDate.value < returnDate.min) {
+          returnDate.value = "";
+        }
+      });
+
+      document
+        .querySelector(".booking-form")
+        .addEventListener("submit", (event) => {
+          returnDate.setCustomValidity(
+            returnDate.value > pickupDate.value
+              ? ""
+              : "Return date must be after the pick-up date.",
+          );
+          if (!event.currentTarget.reportValidity()) {
+            event.preventDefault();
+          }
+        });
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        header.classList.toggle("menu-open", !isOpen);
+      });
+    </script>
+  </body>
+</html>

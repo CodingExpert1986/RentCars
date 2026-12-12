@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Rentcars | How It Works</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="images/icon/logo1.png" alt="Logo mark" />
+        <img src="images/icon/logo.png" alt="Rent a car" />
+      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navbar auth-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navbar" id="navbar">
+        <a href="Start your search.html">Start your search</a>
+        <a href="Rental deals.html">Rental deals</a>
+        <a href="How it work.html">How it works</a>
+        <a href="Why choose us.html">Why choose us</a>
+      </nav>
+      <div class="auth-link" id="auth-links">
+        <span class="button"><a href="Rental deals.html">Browse cars</a></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="how-it-works">
+        <div class="how-heading">
+          <p class="how-eyebrow">How it works</p>
+          <h1>Rent a car in 3 simple steps</h1>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-icon">
+              <img src="images/icon/check-location.svg" alt="" />
+            </div>
+            <h2>Choose location</h2>
+            <p>Enter your pick-up location to explore the sample listings.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon">
+              <img src="images/icon/calendar.svg" alt="" />
+            </div>
+            <h2>Pick-up date</h2>
+            <p>Choose your pick-up and return dates for your trip.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon">
+              <img src="images/icon/car-front.svg" alt="" />
+            </div>
+            <h2>Book your car</h2>
+            <p>
+              Compare vehicle details and choose an option that suits your trip.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="brand-strip" aria-label="Car brands">
+        <img src="images/icon/Frame (1).png" alt="Honda" />
+        <img src="images/icon/Frame 2.png" alt="Jaguar" />
+        <img src="images/icon/frame 3.png" alt="Nissan" />
+        <img src="images/icon/Frame 4.png" alt="Volvo" />
+        <img src="images/icon/Frame 5.png" alt="Audi" />
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html" aria-label="Rentcars home">
+            <img src="images/icon/logo1.png" alt="" />
+            <img src="images/icon/logo.png" alt="Rentcars" />
+          </a>
+          <p>Explore sample cars, compare details, and plan your next trip.</p>
+        </div>
+        <nav class="footer-column" aria-label="Explore">
+          <h2>Explore</h2>
+          <a href="Rental deals.html">Rental deals</a>
+          <a href="How it work.html">How it works</a>
+        </nav>
+        <nav class="footer-column" aria-label="For renters">
+          <h2>For renters</h2>
+          <a href="Become a renter.html">Start your search</a>
+          <a href="Rental deals.html">Browse sample cars</a>
+        </nav>
+        <nav class="footer-column" aria-label="About Rentcars">
+          <h2>About Rentcars</h2>
+          <a href="Why choose us.html">Why choose us</a>
+          <a href="Download app.html">App concept</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const header = document.querySelector(".header");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        header.classList.toggle("menu-open", !isOpen);
+      });
+    </script>
+  </body>
+</html>

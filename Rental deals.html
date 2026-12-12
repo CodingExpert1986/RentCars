@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Rentcars | Rental Deals</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="images/icon/logo1.png" alt="Logo mark" />
+        <img src="images/icon/logo.png" alt="Rent a car" />
+      </div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navbar auth-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="navbar" id="navbar">
+        <a href="Start your search.html">Start your search</a>
+        <a href="Rental deals.html">Rental deals</a>
+        <a href="How it work.html">How it works</a>
+        <a href="Why choose us.html">Why choose us</a>
+      </nav>
+      <div class="auth-link" id="auth-links">
+        <span class="button"
+          ><a href="index.html#booking">Search dates</a></span
+        >
+      </div>
+    </header>
+
+    <main>
+      <section class="rental-deals" aria-labelledby="rental-deals-heading">
+        <div class="rental-deals-heading">
+          <p class="rental-deals-eyebrow">Rental deals</p>
+          <h1 id="rental-deals-heading">Find your next rental car</h1>
+        </div>
+
+        <p class="deal-demo-note">
+          Demo content: sample vehicles, images, specifications, and USD daily
+          rates. These listings do not reflect live availability.
+        </p>
+        <p
+          class="search-summary"
+          id="search-summary"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <div class="deal-grid" id="deals-grid">
+          <article class="deal-card">
+            <button
+              class="deal-details-trigger"
+              type="button"
+              aria-label="View details for Jaguar XE L P250"
+            >
+              <img
+                class="deal-car"
+                src="images/icon/image 12.png"
+                alt="Blue Jaguar XE L P250"
+              />
+            </button>
+            <h2>Jaguar XE L P250</h2>
+            <ul class="deal-specs">
+              <li><span aria-hidden="true">♙</span> 4 seats</li>
+              <li><span aria-hidden="true">⚙</span> Automatic</li>
+              <li><span aria-hidden="true">❄</span> Air conditioning</li>
+              <li><span aria-hidden="true">▣</span> 4 doors</li>
+            </ul>
+            <div class="deal-price">
+              <span>Price</span>
+              <strong>$1,800 <small>/ day</small></strong>
+            </div>
+            <a class="rent-now" href="index.html#booking"
+              >Change search <span aria-hidden="true">→</span></a
+            >
+          </article>
+
+          <article class="deal-card">
+            <button
+              class="deal-details-trigger"
+              type="button"
+              aria-label="View details for Audi R8"
+            >
+              <img
+                class="deal-car"
+                src="images/icon/Audi 1.jpg"
+                alt="Silver Audi R8"
+              />
+            </button>
+            <h2>Audi R8</h2>
+            <ul class="deal-specs">
+              <li><span aria-hidden="true">♙</span> 2 seats</li>
+              <li><span aria-hidden="true">⚙</span> Automatic</li>
+              <li><span aria-hidden="true">❄</span> Air conditioning</li>
+              <li><span aria-hidden="true">▣</span> 2 doors</li>
+            </ul>
+            <div class="deal-price">
+              <span>Price</span>
+              <strong>$2,100 <small>/ day</small></strong>
+            </div>
+            <a class="rent-now" href="index.html#booking"
+              >Change search <span aria-hidden="true">→</span></a
+            >
+          </article>
+
+          <article class="deal-card">
+            <button
+              class="deal-details-trigger"
+              type="button"
+              aria-label="View details for BMW M3"
+            >
+              <img
+                class="deal-car"
+                src="images/icon/image 13.png"
+                alt="Green BMW M3"
+              />
+            </button>
+            <h2>BMW M3</h2>
+            <ul class="deal-specs">
+              <li><span aria-hidden="true">♙</span> 4 seats</li>
+              <li><span aria-hidden="true">⚙</span> Automatic</li>
+              <li><span aria-hidden="true">❄</span> Air conditioning</li>
+              <li><span aria-hidden="true">▣</span> 4 doors</li>
+            </ul>
+            <div class="deal-price">
+              <span>Price</span>
+              <strong>$1,600 <small>/ day</small></strong>
+            </div>
+            <a class="rent-now" href="index.html#booking"
+              >Change search <span aria-hidden="true">→</span></a
+            >
+          </article>
+
+          <article class="deal-card">
+            <button
+              class="deal-details-trigger"
+              type="button"
+              aria-label="View details for Lamborghini Huracan"
+            >
+              <img
+                class="deal-car"
+                src="images/icon/image 11.png"
+                alt="Yellow Lamborghini Huracan"
+              />
+            </button>
+            <h2>Lamborghini Huracan</h2>
+            <ul class="deal-specs">
+              <li><span aria-hidden="true">♙</span> 2 seats</li>
+              <li><span aria-hidden="true">⚙</span> Automatic</li>
+              <li><span aria-hidden="true">❄</span> Air conditioning</li>
+              <li><span aria-hidden="true">▣</span> 2 doors</li>
+            </ul>
+            <div class="deal-price">
+              <span>Price</span>
+              <strong>$2,300 <small>/ day</small></strong>
+            </div>
+            <a class="rent-now" href="index.html#booking"
+              >Change search <span aria-hidden="true">→</span></a
+            >
+          </article>
+        </div>
+
+        <a class="show-all-vehicles" href="index.html#booking">
+          Search by location and dates <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <dialog
+        class="car-details-dialog"
+        id="car-details-dialog"
+        aria-labelledby="car-details-title"
+      >
+        <button
+          class="dialog-close"
+          id="dialog-close"
+          type="button"
+          aria-label="Close vehicle details"
+        >
+          &times;
+        </button>
+        <img class="dialog-car" id="dialog-car" alt="" />
+        <div class="dialog-content">
+          <p class="rental-deals-eyebrow">Vehicle details</p>
+          <h2 id="car-details-title"></h2>
+          <ul class="deal-specs" id="dialog-specs"></ul>
+          <p class="dialog-price" id="dialog-price"></p>
+          <a class="rent-now" href="index.html#booking"
+            >Start a rental search</a
+          >
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html" aria-label="Rentcars home">
+            <img src="images/icon/logo1.png" alt="" />
+            <img src="images/icon/logo.png" alt="Rentcars" />
+          </a>
+          <p>Explore sample cars, compare details, and plan your next trip.</p>
+        </div>
+        <nav class="footer-column" aria-label="Explore">
+          <h2>Explore</h2>
+          <a href="Rental deals.html">Rental deals</a>
+          <a href="How it work.html">How it works</a>
+        </nav>
+        <nav class="footer-column" aria-label="For renters">
+          <h2>For renters</h2>
+          <a href="Become a renter.html">Start your search</a>
+          <a href="Rental deals.html">Browse sample cars</a>
+        </nav>
+        <nav class="footer-column" aria-label="About Rentcars">
+          <h2>About Rentcars</h2>
+          <a href="Why choose us.html">Why choose us</a>
+          <a href="Download app.html">App concept</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const header = document.querySelector(".header");
+      const detailsDialog = document.querySelector("#car-details-dialog");
+      const searchParams = new URLSearchParams(window.location.search);
+      const locationSearch = searchParams.get("location");
+      const pickupSearch = searchParams.get("pickup-date");
+      const returnSearch = searchParams.get("return-date");
+
+      if (locationSearch && pickupSearch && returnSearch) {
+        const formatDate = (date) =>
+          new Intl.DateTimeFormat(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          }).format(new Date(`${date}T00:00:00`));
+        const summary = document.querySelector("#search-summary");
+        summary.textContent = `Sample vehicles for ${locationSearch} · ${formatDate(pickupSearch)} to ${formatDate(returnSearch)}. These listings do not reflect live availability.`;
+        summary.hidden = false;
+      }
+
+      document.querySelectorAll(".deal-details-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const card = trigger.closest(".deal-card");
+          const carImage = card.querySelector(".deal-car");
+          document.querySelector("#dialog-car").src = carImage.src;
+          document.querySelector("#dialog-car").alt = carImage.alt;
+          document.querySelector("#car-details-title").textContent =
+            card.querySelector("h2").textContent;
+          document
+            .querySelector("#dialog-specs")
+            .replaceChildren(
+              ...Array.from(card.querySelectorAll(".deal-specs li"), (item) =>
+                item.cloneNode(true),
+              ),
+            );
+          document.querySelector("#dialog-price").textContent = card
+            .querySelector(".deal-price")
+            .textContent.trim();
+          detailsDialog.showModal();
+        });
+      });
+
+      document.querySelector("#dialog-close").addEventListener("click", () => {
+        detailsDialog.close();
+      });
+
+      detailsDialog.addEventListener("click", (event) => {
+        if (event.target === detailsDialog) {
+          detailsDialog.close();
+        }
+      });
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        header.classList.toggle("menu-open", !isOpen);
+      });
+    </script>
+  </body>
+</html>
